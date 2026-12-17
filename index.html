@@ -30,7 +30,7 @@
   </form>
 </div>
 <script>
-const SALT = "p9WIBCEjZSIvJqhw8AqeeQ==", ITER = 600000, PAGE = "static/enc/1b51c013d9d80829.bin";
+const SALT = "vgt8fx+OSWyU1wfk7wbglA==", ITER = 600000, PAGE = "static/enc/ac0fe93cc5b54e69.bin";
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function derive(pw) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
