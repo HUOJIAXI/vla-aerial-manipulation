@@ -36,7 +36,7 @@ header h1 { font-size: 44px; line-height: 1.14; margin: 0 auto 22px; max-width: 
 .authors span { white-space: nowrap; margin: 0 9px; }
 .affil { font-size: 16px; color: var(--ink2); margin: 0 0 4px; }
 .note { font-size: 14px; color: var(--ink3); margin: 0 0 24px; }
-.links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: var(--ink);
   color: #fff; font-size: 15px; font-weight: 500; }
 .btn:hover { text-decoration: none; background: #23345c; }
