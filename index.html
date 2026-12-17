@@ -30,7 +30,7 @@
   </form>
 </div>
 <script>
-const SALT = "CPQxI1uFHnIZ/02o/4HrFA==", ITER = 600000, PAGE = "static/enc/d9e696f93b1e8346.bin";
+const SALT = "p9WIBCEjZSIvJqhw8AqeeQ==", ITER = 600000, PAGE = "static/enc/1b51c013d9d80829.bin";
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function derive(pw) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -51,23 +51,25 @@ async function show(key) {
   document.title = page.title;
   document.body.innerHTML = page.html;
   if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
-  const posters = [...document.querySelectorAll("[data-enc-poster]")];
-  const images = [...document.querySelectorAll("img[data-enc-src]")];
-  for (const el of [...posters, ...images]) {                       // small: decrypt now
+  const video = async v => {                                       // decrypt, then play if asked to
+    if (v.dataset.done) return; v.dataset.done = 1; v.style.cursor = "progress";
+    if (v.dataset.encSrc) v.src = await blob(key, v, "Src");
+    const parts = [...v.querySelectorAll("[data-enc-src]")];
+    for (const s of parts) s.src = await blob(key, s, "Src");
+    if (parts.length) v.load();
+    v.style.cursor = "";
+    if (v.autoplay || v.dataset.wanted) v.play().catch(() => {});
+  };
+  const near = async el => {                                        // figures, previews and short clips
     if (el.dataset.encPoster) el.poster = await blob(key, el, "Poster");
     if (el.tagName === "IMG") el.src = await blob(key, el, "Src");
-  }
-  const load = async v => {
-    if (v.dataset.done) return; v.dataset.done = 1;
-    if (v.dataset.encSrc) v.src = await blob(key, v, "Src");
-    for (const s of v.querySelectorAll("[data-enc-src]")) s.src = await blob(key, s, "Src");
-    if (!v.dataset.encSrc) v.load();
-    if (v.autoplay) v.play().catch(() => {});
+    else if (!("defer" in el.dataset)) video(el);
   };
-  const vids = [...document.querySelectorAll("video")];          // videos and subtitles: when near the view
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); load(e.target); } }),
-    { rootMargin: "800px 0px" });
-  vids.forEach(v => io.observe(v));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); near(e.target); } }),
+    { rootMargin: "1000px 0px" });
+  document.querySelectorAll("img[data-enc-src], video").forEach(el => io.observe(el));
+  document.querySelectorAll("video[data-defer]").forEach(v =>       // the long video: only on demand
+    v.addEventListener("click", ev => { if (!v.dataset.done) { ev.preventDefault(); v.dataset.wanted = 1; video(v); } }));
 }
 async function unlock(pw) {
   const key = await derive(pw);
