@@ -32,8 +32,9 @@ p { margin: 0 0 14px; }
 /* header */
 header.wrap { padding-top: 56px; padding-bottom: 40px; text-align: center; }
 header h1 { font-size: 44px; line-height: 1.14; margin: 0 auto 22px; max-width: 900px; letter-spacing: -0.9px; }
-.authors { font-size: 19px; margin: 0 0 4px; }
+.authors { font-size: 19px; margin: 0 0 6px; }
 .authors span { white-space: nowrap; margin: 0 9px; }
+.authors sup, .affil sup { font-size: 0.68em; line-height: 0; margin-left: 1px; color: var(--ink2); }
 .affil { font-size: 16px; color: var(--ink2); margin: 0 0 4px; }
 .note { font-size: 14px; color: var(--ink3); margin: 0 0 24px; }
 .links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
